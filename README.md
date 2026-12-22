@@ -36,10 +36,10 @@ model-level Codex client template. An exact slug match with
 
 | Catalog section | `web_search: true` model IDs |
 | --- | --- |
-| `codex-free` | `gpt-5.5`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
-| `codex-team` | `gpt-5.5`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
-| `codex-plus` | `gpt-5.3-codex-spark`, `gpt-5.5`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
-| `codex-pro` | `gpt-5.3-codex-spark`, `gpt-5.5`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
+| `codex-free` | `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
+| `codex-team` | `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
+| `codex-plus` | `gpt-5.3-codex-spark`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
+| `codex-pro` | `gpt-5.3-codex-spark`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `codex-auto-review` |
 
 `gpt-reserve` appears in the client template but not in `models.json`, so no
 catalog entry is created for it. No model currently has an evidence-backed
@@ -55,9 +55,13 @@ The exact assertions and provenance are recorded in
 | `claude` | `claude-opus-5` | `true` | Anthropic's [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) documentation includes native search requests with this exact model, including `web_search_20250305`. |
 | `claude` | `claude-opus-5-5` | `true` | Maintainer declaration for Anthropic-native Claude; Antigravity-hosted Claude remains unsupported. |
 | `claude` | `claude-sonnet-5-5` | `true` | Maintainer declaration for Anthropic-native Claude; Antigravity-hosted Claude remains unsupported. |
+| `claude` | `claude-haiku-5-5` | `true` | Maintainer declaration for Anthropic-native Claude; Antigravity-hosted Claude remains unsupported. |
+| `claude` | `claude-opus-5-6` | `true` | The [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) page lists this exact ID in `featureMetadata.supportedModels`, and its request examples use it with `web_search_20260318` and `web_search_20250305`. |
+| `claude` | `claude-sonnet-5-6` | `true` | The [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) page lists this exact ID in `featureMetadata.supportedModels`. |
 | `xai` | `grok-4.6` | `true` | The [Grok 4.6 model page](https://docs.x.ai/developers/grok-4-6.md) lists web search; the [official Responses examples](https://docs.x.ai/developers/tools/advanced-usage.md) use this exact ID with `web_search`. |
 | `xai` | `grok-4.7` | `true` | The [Grok 4.7 model page](https://docs.x.ai/developers/models/grok-4.7) lists web search; a live Responses probe verified `web_search`. |
 | `xai` | `grok-4.7-build-fast` | `true` | Live Responses probe through a local CPA xAI route returned `web_search_call` items and `url_citation` annotations. |
+| `meta` | `muse-ember-1.0` | `true` | Live Responses probe through a local CPA Meta route returned `web_search_call` items and `url_citation` annotations. |
 
 These documentation excerpts were retrieved through Context7's indexes of the
 first-party sites (`/websites/platform_claude_en` and `/websites/x_ai`). Unless
@@ -71,17 +75,17 @@ a false capability claim.
 ### Gemini maintainer declaration
 
 [`gemini-native-search-declaration.json`](./gemini-native-search-declaration.json)
-records the maintainer's explicit decision to mark all 62 existing Gemini
+records the maintainer's explicit decision to mark all 56 existing Gemini
 entries as `native_capabilities.web_search: true`, including image models and
 aliases:
 
 | Catalog section | Declared Gemini entries |
 | --- | ---: |
-| `gemini` | 14 |
-| `vertex` | 16 |
+| `gemini` | 13 |
+| `vertex` | 15 |
 | `gemini-cli` | 7 |
-| `aistudio` | 16 |
-| `antigravity` | 9 |
+| `aistudio` | 15 |
+| `antigravity` | 6 |
 
 The declaration enumerates exact provider/model pairs. It is **not** official
 model-by-model documentation or a live upstream test result, and it does not
